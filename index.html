@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uday Upadhyay | ECE Student, Data & Web</title>
+  <meta name="description" content="Portfolio of Uday Upadhyay: final-year ECE student working with Power BI, SQL, Python and front-end web development.">
+
+  <style>
+    /* ---------- Basic setup ---------- */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1b2430;
+      background: #ffffff;
+    }
+
+    /* Content ko beech mein aur padhne layak width mein rakhta hai */
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a { color: #1f4fd8; }
+
+    /* ---------- Top navigation ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e3e7ee;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      padding: 14px 0;
+      overflow-x: auto;   /* chhoti screen pe scroll ho jayega */
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1b2430;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a:focus { color: #1f4fd8; }
+
+    /* ---------- Hero (sabse upar ka hissa) ---------- */
+    .hero { padding: 56px 0 32px; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.4rem;
+      line-height: 1.15;
+    }
+
+    .hero p.role {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      color: #4a5568;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #1f4fd8;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .button:hover,
+    .button:focus { background: #173ba6; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 32px 0; border-top: 1px solid #e3e7ee; }
+
+    h2 { margin: 0 0 16px; font-size: 1.5rem; }
+
+    h3 { margin: 0; font-size: 1.05rem; }
+
+    .meta { margin: 0 0 6px; color: #5b6676; font-size: 0.95rem; }
+
+    .item { margin-bottom: 22px; }
+
+    ul { margin: 6px 0 0; padding-left: 20px; }
+
+    /* Skills chhote tags ki tarah */
+    .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skills li {
+      padding: 4px 12px;
+      border: 1px solid #c9d1de;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    footer { padding: 28px 0 40px; color: #5b6676; font-size: 0.9rem; }
+
+    /* Keyboard se navigate karne wale ko focus dikhe */
+    a:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+
+    /* Bade screen pe thoda bada heading */
+    @media (min-width: 700px) {
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <h1>Uday Upadhyay</h1>
+      <p class="role">Final-year ECE student | Data analytics, cloud and web development</p>
+      <a class="button" href="#contact">Get in touch</a>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I am a final-year B.Tech student in Electronics and Communication Engineering.
+        I like working with data and building simple, working web pages. I have web
+        development internship experience and I am looking for an internship or
+        entry-level role in data analytics or web development.
+      </p>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>C</li>
+        <li>C++</li>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>Power BI</li>
+        <li>Microsoft Excel</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Microsoft Azure</li>
+      </ul>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="item">
+        <h3>Personal Portfolio Website</h3>
+        <p class="meta">HTML, CSS</p>
+        <p>The site you are reading. It is a single responsive page that works on phone and desktop.</p>
+      </div>
+
+      <!--
+        Jab tumhara Power BI dashboard ya koi aur project ready ho jaye,
+        neeche wala block copy karke upar paste karo aur text badal do:
+
+        <div class="item">
+          <h3>Project ka naam</h3>
+          <p class="meta">Tools jo use kiye</p>
+          <p>Project kya karta hai, ek-do line mein.</p>
+          <a href="YAHAN-GITHUB-LINK">View on GitHub</a>
+        </div>
+      -->
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="item">
+        <h3>Web Development Intern, Terrestrial Food Limited</h3>
+        <p class="meta">Sep 2024 to Oct 2024</p>
+        <ul>
+          <li>Worked with front-end and back-end technologies.</li>
+          <li>Practised debugging in a live production environment.</li>
+          <li>Worked with cross-functional teams to maintain and develop web applications.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Education and certifications ===== -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="item">
+        <h3>B.Tech in Electronics and Communication Engineering</h3>
+        <p class="meta">M.I.E.T Meerut, 2023 to 2027</p>
+      </div>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>Microsoft Azure Fundamentals (Sep 2026)</li>
+        <li>Mastering Power BI: Data Analysis and Dashboard Creation, PHN Technology, Skill India Digital Hub (Aug 2026)</li>
+        <li>Front-End Web Development, Reliance Foundation Skilling Academy (Aug 2026)</li>
+        <li>AI DevOps Analyst, NASSCOM, Skill India Digital Hub (Aug 2026)</li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:upadhyayuday85@gmail.com">upadhyayuday85@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/uday-upadhyay-4b4bbb306" target="_blank" rel="noopener">linkedin.com/in/uday-upadhyay-4b4bbb306</a></p>
+      <!-- GitHub bana lo to yahan add karo:
+      <p>GitHub: <a href="https://github.com/TUMHARA-USERNAME">github.com/TUMHARA-USERNAME</a></p>
+      -->
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">Uday Upadhyay</div>
+  </footer>
+
+</body>
+</html>
