@@ -53,6 +53,8 @@
     nav a:focus { color: #1f4fd8; }
 
     /* ---------- Hero (sabse upar ka hissa) ---------- */
+    .hero-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.profile-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid #e3e7ee; }
     .hero { padding: 56px 0 32px; }
 
     .hero h1 {
@@ -134,9 +136,17 @@
 
     <!-- ===== Hero ===== -->
     <div class="hero">
+      <div class="hero">
+  <div class="hero-inner">
+    <img class="profile-photo" src="profile.jpg" alt="Photo of Uday Upadhyay"
+         width="140" height="140" onerror="this.style.display='none'">
+    <div>
       <h1>Uday Upadhyay</h1>
       <p class="role">Final-year ECE student | Data analytics, cloud and web development</p>
       <a class="button" href="#contact">Get in touch</a>
+     </div>
+   </div>
+  </div>
     </div>
 
     <!-- ===== About ===== -->
