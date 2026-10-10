@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uday Upadhyay | ECE Student, Data & Web</title>
+  <meta name="description" content="Portfolio of Uday Upadhyay: final-year ECE student working with Power BI, SQL, Python and front-end web development.">
+
+  <style>
+    /* ---------- Basic setup ---------- */
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --text: #1b2430;
+      --muted: #5b6676;
+      --border: #e3e7ee;
+      --accent: #1f4fd8;
+      --accent-dark: #173ba6;
+      --tag-border: #c9d1de;
+
+      --cat-lang: #7c3aed;
+      --cat-lang-bg: #f3ebff;
+      --cat-data: #0d9488;
+      --cat-data-bg: #e3faf6;
+      --cat-web: #ea580c;
+      --cat-web-bg: #fff1e8;
+      --cat-cloud: #2563eb;
+      --cat-cloud-bg: #eaf1ff;
+      --cat-tool: #be123c;
+      --cat-tool-bg: #ffeaef;
+
+      --hero-1: #1f4fd8;
+      --hero-2: #0d9488;
+      --hero-3: #ea580c;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #12161f;
+      --text: #e8ecf3;
+      --muted: #9aa4b7;
+      --border: #2a3140;
+      --accent: #6d93ff;
+      --accent-dark: #8fa8ff;
+      --tag-border: #3a4255;
+
+      --cat-lang: #c4a4ff;
+      --cat-lang-bg: #251c3d;
+      --cat-data: #5eead4;
+      --cat-data-bg: #12312c;
+      --cat-web: #ffb083;
+      --cat-web-bg: #3a2415;
+      --cat-cloud: #93b8ff;
+      --cat-cloud-bg: #17233d;
+      --cat-tool: #ff9fb2;
+      --cat-tool-bg: #3d1520;
+
+      --hero-1: #6d93ff;
+      --hero-2: #5eead4;
+      --hero-3: #ffb083;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Content ko beech mein aur padhne layak width mein rakhta hai */
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a { color: var(--accent); }
+
+    /* ---------- Top navigation ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 0;
+      overflow-x: auto;   /* chhoti screen pe scroll ho jayega */
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus,
+    nav a.active { color: var(--accent); }
+
+    nav a.active::after { width: 100%; }
+
+    #themeToggle {
+      margin-left: auto;
+      flex-shrink: 0;
+      border: 1px solid var(--tag-border);
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #themeToggle:hover { border-color: var(--accent); }
+    #themeToggle:active { transform: scale(0.92); }
+
+    /* ---------- Hero (sabse upar ka hissa) ---------- */
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .hero-inner.reveal { animation: heroIn 0.6s ease forwards; }
+    @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--hero-1);
+    }
+    .hero {
+      padding: 56px 0 32px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.4rem;
+      line-height: 1.15;
+    }
+
+    .hero p.role {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus { background: var(--accent-dark); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 32px 0; border-top: 1px solid var(--border); }
+
+    h2 { margin: 0 0 16px; font-size: 1.5rem; }
+
+    h3 { margin: 0; font-size: 1.05rem; }
+
+    .meta { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
+
+    ul { margin: 6px 0 0; padding-left: 20px; }
+
+    /* Skills chhote tags ki tarah, category ke hisaab se rangeen */
+    .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skills li {
+      padding: 4px 12px;
+      border: 1px solid var(--tag-border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .skills li[data-cat="lang"]  { border-color: var(--cat-lang);  background: var(--cat-lang-bg);  color: var(--cat-lang); }
+    .skills li[data-cat="data"]  { border-color: var(--cat-data);  background: var(--cat-data-bg);  color: var(--cat-data); }
+    .skills li[data-cat="web"]   { border-color: var(--cat-web);   background: var(--cat-web-bg);   color: var(--cat-web); }
+    .skills li[data-cat="cloud"] { border-color: var(--cat-cloud); background: var(--cat-cloud-bg); color: var(--cat-cloud); }
+    .skills li[data-cat="tool"]  { border-color: var(--cat-tool);  background: var(--cat-tool-bg);  color: var(--cat-tool); }
+
+    .skills-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 14px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .skills-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .skills-legend i {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+    }
+
+    .item {
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 3px solid var(--border);
+    }
+
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Keyboard se navigate karne wale ko focus dikhe */
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-inner { opacity: 1; transform: none; animation: none; }
+    }
+
+    /* Bade screen pe thoda bada heading */
+    @media (min-width: 700px) {
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <div class="hero">
+  <div class="hero-inner" id="heroInner">
+    <img class="profile-photo" src="profile.jpg" alt="Photo of Uday Upadhyay"
+         width="140" height="140" onerror="this.style.display='none'">
+    <div>
+      <h1>Uday Upadhyay</h1>
+      <p class="role">Final-year ECE student | Data analytics, cloud and web development</p>
+      <a class="button" href="#contact">Get in touch</a>
+     </div>
+   </div>
+  </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I am a final-year B.Tech student in Electronics and Communication Engineering.
+        I like working with data and building simple, working web pages. I have web
+        development internship experience and I am looking for an internship or
+        entry-level role in data analytics or web development.
+      </p>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li data-cat="lang">C</li>
+        <li data-cat="lang">C++</li>
+        <li data-cat="lang">Python</li>
+        <li data-cat="data">SQL</li>
+        <li data-cat="data">Power BI</li>
+        <li data-cat="data">Microsoft Excel</li>
+        <li data-cat="web">HTML</li>
+        <li data-cat="web">CSS</li>
+        <li data-cat="web">JavaScript</li>
+        <li data-cat="web">REST APIs</li>
+        <li data-cat="cloud">Microsoft Azure</li>
+        <li data-cat="tool">Git</li>
+        <li data-cat="tool">GitHub</li>
+      </ul>
+      <p class="skills-legend">
+        <span><i style="background: var(--cat-lang)"></i>Languages</span>
+        <span><i style="background: var(--cat-data)"></i>Data &amp; analytics</span>
+        <span><i style="background: var(--cat-web)"></i>Web</span>
+        <span><i style="background: var(--cat-cloud)"></i>Cloud</span>
+        <span><i style="background: var(--cat-tool)"></i>Tools</span>
+      </p>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="item" style="border-left-color: var(--cat-web)">
+        <h3>Personal Portfolio Website</h3>
+        <p class="meta">HTML, CSS</p>
+        <p>The site you are reading. It is a single responsive page that works on phone and desktop.</p>
+      </div>
+
+      <!--
+        Jab tumhara Power BI dashboard ya koi aur project ready ho jaye,
+        neeche wala block copy karke upar paste karo aur text badal do:
+
+        <div class="item">
+          <h3>Project ka naam</h3>
+          <p class="meta">Tools jo use kiye</p>
+          <p>Project kya karta hai, ek-do line mein.</p>
+          <a href="YAHAN-GITHUB-LINK">View on GitHub</a>
+        </div>
+      -->
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="item" style="border-left-color: var(--cat-web)">
+        <h3>Front-End Web Development Intern, Skill Nexis</h3>
+        <p class="meta">Aug 2026 to Sep 2026</p>
+        <ul>
+          <li>Completed a 6-week online internship, building a new front-end project each week.</li>
+          <li>Built and deployed an interactive image gallery, a weather app using a live REST API, and a to-do app with persistent local storage.</li>
+          <li>Practised Git and GitHub workflows, deploying each project live via GitHub Pages.</li>
+        </ul>
+      </div>
+
+      <div class="item" style="border-left-color: var(--cat-cloud)">
+        <h3>Web Development Intern, Terrestrial Food Limited</h3>
+        <p class="meta">Sep 2024 to Oct 2024</p>
+        <ul>
+          <li>Worked with front-end and back-end technologies.</li>
+          <li>Practised debugging in a live production environment.</li>
+          <li>Worked with cross-functional teams to maintain and develop web applications.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Education and certifications ===== -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="item" style="border-left-color: var(--cat-lang)">
+        <h3>B.Tech in Electronics and Communication Engineering</h3>
+        <p class="meta">M.I.E.T Meerut, 2023 to 2027</p>
+      </div>
+
+      <h2>Certifications</h2>
+      <ul>
+        <li>Microsoft Azure Fundamentals (Sep 2026)</li>
+        <li>Mastering Power BI: Data Analysis and Dashboard Creation, PHN Technology, Skill India Digital Hub (Aug 2026)</li>
+        <li>Front-End Web Development, Reliance Foundation Skilling Academy (Aug 2026)</li>
+        <li>AI DevOps Analyst, NASSCOM, Skill India Digital Hub (Aug 2026)</li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:upadhyayuday85@gmail.com">upadhyayuday85@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/uday-upadhyay-4b4bbb306" target="_blank" rel="noopener">linkedin.com/in/uday-upadhyay-4b4bbb306</a></p>
+      <!-- GitHub bana lo to yahan add karo:
+      <p>GitHub: <a href="https://github.com/TUMHARA-USERNAME">github.com/TUMHARA-USERNAME</a></p>
+      -->
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">Uday Upadhyay</div>
+  </footer>
+
+  <script>
+    // 1) Dark / light mode toggle, remembered across visits
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "☀️";
+      } else {
+        root.removeAttribute("data-theme");
+        themeToggle.textContent = "🌙";
+      }
+    }
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("portfolio-theme", next);
+    });
+
+    // 2) Smooth scroll for nav links
+    const navLinks = document.querySelectorAll("nav a[href^='#']");
+    navLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 3) Highlight the nav link for the section currently in view
+    const sections = document.querySelectorAll("main section[id]");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    sections.forEach(section => observer.observe(section));
+
+    // 4) One-time hero entrance, once the page has loaded
+    requestAnimationFrame(() => {
+      document.getElementById("heroInner").classList.add("reveal");
+    });
+  </script>
+
+</body>
+</html>
