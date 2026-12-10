@@ -40,9 +40,9 @@ h1 .word+.word{color:var(--green-text)}
 .btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(34,139,34,.45)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,20,60,.7)}70%{box-shadow:0 0 0 14px rgba(220,20,60,0)}100%{box-shadow:0 0 0 0 rgba(220,20,60,0)}}
-.ring{position:relative;width:300px;height:300px;border-radius:50%;animation:float 4s ease-in-out infinite}
+.ring{position:relative;width:260px;height:260px;border-radius:50%;animation:float 4s ease-in-out infinite}
 .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--green),var(--bg),var(--red),var(--bg),var(--green));animation:spin 5s linear infinite}
-.photo{position:absolute;inset:8px;width:284px;height:284px;border-radius:50%;object-fit:cover;border:5px solid var(--bg)}
+.photo{position:absolute;inset:8px;width:244px;height:244px;border-radius:50%;object-fit:cover;border:5px solid var(--bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-16px)}}
 
@@ -52,6 +52,14 @@ h1 .word+.word{color:var(--green-text)}
 .marquee span:nth-child(even){color:var(--red-text)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
+.timing{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:48px}
+.timing h2{font-size:1.15rem;margin-bottom:12px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:8px 0}
+.row span{font-size:.9rem;line-height:1.3}
+.track{position:relative;height:22px;border-bottom:2px solid var(--line)}
+.pulse{position:absolute;bottom:-2px;height:18px;left:calc(var(--s)/60*100%);width:calc((var(--e) - var(--s))/60*100%);min-width:6px;background:var(--green);box-shadow:0 0 14px var(--green);transition:clip-path 1.4s ease .2s}
+.row.work .pulse{background:var(--red);box-shadow:0 0 14px var(--red)}
+.years{display:grid;grid-template-columns:repeat(5,1fr);font-size:.8rem;color:var(--muted);margin-left:184px}
 
 section{padding:64px 0 8px}
 section>h2{font-size:2.3rem;margin-bottom:28px}
@@ -79,12 +87,16 @@ footer p{margin:6px 0;overflow-wrap:anywhere}
 /* Scroll karne par cheezein aati hain (JS chale tabhi chhupti hain) */
 .js .reveal{opacity:0;translate:0 50px;transition:opacity .7s,translate .7s,transform .2s,border-color .3s,box-shadow .3s}
 .js .reveal.show{opacity:1;translate:0 0}
+.js .timing:not(.show) .pulse{clip-path:inset(-20px 100% -20px -20px)}
 .js section>h2:not(.show)::after{width:0}
+.pulse{clip-path:inset(-20px)}
 
 @media(max-width:640px){
   .hero{grid-template-columns:1fr;gap:28px;min-height:0}
-  .ring{order:-1;width:220px;height:220px}
-  .photo{width:204px;height:204px}
+  .ring{order:-1;width:170px;height:170px}
+  .photo{width:154px;height:154px}
+  .row{grid-template-columns:1fr;gap:2px}
+  .years{margin-left:0}
   .entry,dl div{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
@@ -120,6 +132,15 @@ footer p{margin:6px 0;overflow-wrap:anywhere}
   </div>
 
   <div class="marquee" aria-hidden="true"><div><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Python</span><span>C++</span><span>SQL</span><span>Power BI</span><span>Excel</span><span>Azure</span><span>AWS</span><span>Git</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Python</span><span>C++</span><span>SQL</span><span>Power BI</span><span>Excel</span><span>Azure</span><span>AWS</span><span>Git</span></div></div>
+
+  <div class="timing reveal">
+    <h2>My timeline, 2023 to 2027</h2>
+    <div class="row"><span>B.Tech ECE, M.I.E.T</span><div class="track"><i class="pulse" style="--s:7;--e:54"></i></div></div>
+    <div class="row work"><span>Intern, Terrestrial Food</span><div class="track"><i class="pulse" style="--s:20;--e:22"></i></div></div>
+    <div class="row work"><span>Intern, Skill Nexis</span><div class="track"><i class="pulse" style="--s:43;--e:45"></i></div></div>
+    <div class="row"><span>Certifications</span><div class="track"><i class="pulse" style="--s:43;--e:46"></i></div></div>
+    <div class="years" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+  </div>
 
   <section id="projects">
     <h2 class="reveal">Projects</h2>
