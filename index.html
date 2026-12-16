@@ -168,6 +168,22 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
 .err{color:var(--red-t);font-size:.88rem;margin-top:8px;min-height:1.2em}
 
+/* ---------- Extra animations ---------- */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;background:radial-gradient(circle,rgba(34,139,34,.2) 0%,rgba(220,20,60,.1) 45%,transparent 70%);mix-blend-mode:screen;will-change:transform}
+#glow.on{opacity:1}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--green),var(--red));transform:scaleX(0);transform-origin:left}
+.typing{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:500;margin:20px 0 0;min-height:1.6em}
+.typing .lead-in{color:var(--muted)}
+#typed{color:var(--ink);border-right:3px solid var(--red);padding-right:3px;animation:blink .8s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.js .reveal{opacity:0;translate:0 44px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.show{opacity:1;translate:0 0}
+.js .cols .reveal:nth-child(2){transition-delay:.12s}
+.js .cols .reveal:nth-child(3){transition-delay:.24s}
+.head h2::after{content:"";display:block;height:5px;width:90px;margin-top:12px;border-radius:5px;background:linear-gradient(90deg,var(--green) 50%,var(--red) 50%);transition:width 1s ease .4s}
+.js .head:not(.show) h2::after{width:0}
+
 @media(max-width:760px){
   .tags{display:none}
   #menuBtn{margin-left:auto}
@@ -188,6 +204,9 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
 <body>
 <script>document.documentElement.classList.add("js");document.body.classList.add("locked")</script>
 <a class="skip" href="#work">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
 
 <div id="intro" role="dialog" aria-label="Loading">
   <div class="intro-card">
@@ -212,6 +231,7 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
       <div>
         <p class="who mono">Uday Upadhyay, final-year ECE student</p>
         <h1><span class="ln"><span>Web.</span></span><span class="ln"><span>Cloud.</span></span><span class="ln"><span>Data.</span></span></h1>
+        <p class="typing" aria-label="Web developer, cloud learner, data enthusiast, ECE student"><span class="lead-in" aria-hidden="true">I am a </span><span id="typed" aria-hidden="true">Web Developer</span></p>
         <p class="blurb">I build web apps and I am learning cloud and data. Open to internships and entry-level roles.</p>
         <div class="row">
           <a class="btn red" href="#work">See the work</a>
@@ -229,11 +249,11 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
   </div>
 
   <section id="work">
-    <div class="wrap head">
+    <div class="wrap head reveal">
       <h2>Four areas I work in</h2>
       <p class="mono">Swipe along the wall. Tap a door to open it.</p>
     </div>
-    <div class="wall" id="wall">
+    <div class="wall reveal" id="wall">
       <!-- Naya project: kisi door ke <ul> mein ek <li> copy karke badlo -->
       <div class="door">
         <div class="room arch">
@@ -296,7 +316,7 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
 
   <section id="story">
     <div class="wrap">
-      <div class="head"><h2>My story so far</h2></div>
+      <div class="head reveal"><h2>My story so far</h2></div>
       <div class="story">
         <div class="counter mono" aria-live="off"><span id="cur">01</span><small> / 06</small></div>
         <div class="steps" id="steps">
@@ -343,17 +363,17 @@ dialog::backdrop{background:rgba(10,8,8,.78)}
   </section>
 
   <div class="wrap cta">
-    <h2>Got an internship or a project? <em>Let's talk.</em></h2>
-    <button class="btn red" type="button" data-contact>Start a message</button>
+    <h2 class="reveal">Got an internship or a project? <em>Let's talk.</em></h2>
+    <button class="btn red reveal" type="button" data-contact>Start a message</button>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h3 class="mono">Explore</h3><a href="#work">Work</a><a href="#story">Story</a><a href="#top">Back to top</a></div>
-      <div><h3 class="mono">Elsewhere</h3><a href="https://github.com/upadhyayuday85-source">GitHub</a><a href="https://www.linkedin.com/in/uday-upadhyay-22052008bp">LinkedIn</a><a href="https://devfolio.co/projects/noteshare-b8bc">Devfolio</a><a href="mailto:upadhyayuday85@gmail.com">upadhyayuday85@gmail.com</a></div>
-      <div><h3 class="mono">Status</h3><p><i class="dot"></i>Open to internships</p><p class="mono">Local time: <span id="clock2">--:--</span> IST</p></div>
+      <div class="reveal"><h3 class="mono">Explore</h3><a href="#work">Work</a><a href="#story">Story</a><a href="#top">Back to top</a></div>
+      <div class="reveal"><h3 class="mono">Elsewhere</h3><a href="https://github.com/upadhyayuday85-source">GitHub</a><a href="https://www.linkedin.com/in/uday-upadhyay-22052008bp">LinkedIn</a><a href="https://devfolio.co/projects/noteshare-b8bc">Devfolio</a><a href="mailto:upadhyayuday85@gmail.com">upadhyayuday85@gmail.com</a></div>
+      <div class="reveal"><h3 class="mono">Status</h3><p><i class="dot"></i>Open to internships</p><p class="mono">Local time: <span id="clock2">--:--</span> IST</p></div>
     </div>
     <p class="credit mono">Designed and built by Uday Upadhyay.</p>
   </div>
@@ -407,6 +427,7 @@ function enterSite(){
   intro.classList.add("gone");
   document.body.classList.remove("locked");
   document.body.classList.add("ready");
+  startTyping();
   setTimeout(() => intro.style.display = "none", 1000);
 }
 if (still) { enterSite(); intro.style.display = "none"; }
@@ -519,6 +540,88 @@ function openContact(){ if (menu.open) menu.close(); show(0); contact.showModal(
 $$("[data-contact]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openContact(); }));
 $("#cClose").addEventListener("click", () => contact.close());
 [menu, contact].forEach(d => d.addEventListener("click", e => { if (e.target === d && d === contact) d.close(); }));
+
+/* ===== Extra animations ===== */
+// Typing effect: words yahan badlo
+const typedEl = $("#typed"), phrases = ["Web Developer", "Cloud Learner", "Data Enthusiast", "ECE Student"];
+let typingOn = false;
+function startTyping(){
+  if (still || typingOn) return;
+  typingOn = true;
+  let w = 0, n = phrases[0].length, del = true;
+  (function step(){
+    n += del ? -1 : 1;
+    typedEl.textContent = phrases[w].slice(0, n);
+    let wait = del ? 45 : 90;
+    if (!del && n === phrases[w].length) { del = true; wait = 1500; }
+    else if (del && n === 0) { del = false; w = (w + 1) % phrases.length; wait = 300; }
+    setTimeout(step, wait);
+  })();
+}
+
+// Scroll reveal
+const rio = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("show"); rio.unobserve(e.target); }
+}), { threshold: 0.12 });
+$$(".reveal").forEach(el => rio.observe(el));
+
+// Top progress bar
+const bar = $("#progress");
+function prog(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+}
+addEventListener("scroll", prog, { passive: true }); prog();
+
+// Cursor glow (sirf mouse wale device pe)
+const glow = $("#glow");
+const mouse = { x: -999, y: -999 };
+if (!still && matchMedia("(hover: hover)").matches) {
+  let gx = innerWidth / 2, gy = innerHeight / 2;
+  addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; glow.classList.add("on"); });
+  document.addEventListener("mouseleave", () => glow.classList.remove("on"));
+  (function follow(){
+    gx += (mouse.x - gx) * 0.12; gy += (mouse.y - gy) * 0.12;
+    glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
+    requestAnimationFrame(follow);
+  })();
+}
+
+// Network background: chalte dots aur lines, mouse ke paas red
+const cv = $("#net"), g = cv.getContext("2d");
+let dots = [];
+function netSize(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  const count = Math.min(70, Math.floor(innerWidth * innerHeight / 17000));
+  dots = Array.from({ length: count }, () => ({
+    x: Math.random() * cv.width, y: Math.random() * cv.height,
+    dx: (Math.random() - 0.5) * 0.5, dy: (Math.random() - 0.5) * 0.5 }));
+}
+addEventListener("resize", () => { netSize(); if (still) netDraw(); });
+function seg(a, b, color, alpha){
+  g.globalAlpha = alpha; g.strokeStyle = color;
+  g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+}
+function netDraw(){
+  g.clearRect(0, 0, cv.width, cv.height);
+  dots.forEach((d, i) => {
+    if (!still) {
+      d.x += d.dx; d.y += d.dy;
+      if (d.x < 0 || d.x > cv.width) d.dx *= -1;
+      if (d.y < 0 || d.y > cv.height) d.dy *= -1;
+    }
+    for (let j = i + 1; j < dots.length; j++) {
+      const k = Math.hypot(d.x - dots[j].x, d.y - dots[j].y);
+      if (k < 130) seg(d, dots[j], "#228b22", (1 - k / 130) * 0.45);
+    }
+    const m = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+    if (m < 170) seg(d, mouse, "#dc143c", (1 - m / 170) * 0.9);
+    g.globalAlpha = 0.75; g.fillStyle = i % 4 ? "#228b22" : "#dc143c";
+    g.beginPath(); g.arc(d.x, d.y, 2, 0, 7); g.fill();
+  });
+  if (!still) requestAnimationFrame(netDraw);
+}
+netSize(); netDraw();
 </script>
 </body>
 </html>
